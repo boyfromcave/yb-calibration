@@ -19,7 +19,7 @@ on:
     # The live line only (2026-12-23, compute); any other branch runs by hand.
     branches: [upgrade/vault]
     # docs/parameters.md stays in: a test compares it with the registry
-    paths-ignore: &text ['*.md', 'docs/reports/**/*.md']
+    paths-ignore: &text ['*.md', 'docs/reports/**/*.md', 'contrib/semgrep/findings/**']
   pull_request:
     paths-ignore: *text
   workflow_dispatch:
