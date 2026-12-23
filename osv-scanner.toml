@@ -4,3 +4,8 @@
 # contrib/semgrep/requirements.txt (the shared, hash-locked Semgrep CLI, copied byte-for-byte from
 # ycash-dd) has no open advisory: certifi, mcp and opentelemetry-* are overridden there to fixed
 # versions (contrib/semgrep/security-overrides.txt), so it needs no entry here.
+
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"  # pillow 13.0.0 (requirements-lock.txt), CVE-2026-137940; no fixed release (13.0.0 is the newest)
+ignoreUntil = 2027-01-22T00:00:00Z
+reason = "Triaged 2026-12-23. The crash is in ImageMath's integer divide and modulo on a mode-I image from an untrusted file. pillow is here only as matplotlib's dependency; neither ybcal nor matplotlib 3.11.2 uses ImageMath, and ybcal opens no image files: it only writes its own plots. The same exception is in secops.yml's pip-audit step. Fix: the first pillow release above 13.0.0, then drop both."

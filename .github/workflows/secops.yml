@@ -146,10 +146,12 @@ jobs:
             -r contrib/secops/requirements-pip-audit.txt
       - name: pip-audit (ybcal's locked dependencies and the CI tool locks)
         run: |
+          # CVE-2026-137940 (pillow, no fixed release): reason and review date (2027-01-22) in osv-scanner.toml.
           rc=0
           for lock in requirements-lock.txt contrib/secops/requirements-zizmor.txt contrib/secops/requirements-pip-audit.txt; do
             echo "== $lock"
             "$RUNNER_TEMP/pip-audit/bin/pip-audit" --disable-pip --require-hashes --progress-spinner off \
+              --ignore-vuln CVE-2026-137940 \
               --format markdown -r "$lock" > audit.md || rc=$?
             cat audit.md
             { echo "## pip-audit: \`$lock\`"; cat audit.md; echo; } >> "$GITHUB_STEP_SUMMARY"
