@@ -16,8 +16,12 @@ name: ci
 # (the branch of record) and the ci/* branches that carry CI changes before they merge.
 on:
   push:
-    branches: [ harden/yellowback, upgrade/vault, upgrade/quantum-vaults, main, 'ci/**' ]
+    # The live line only (2026-12-23, compute); any other branch runs by hand.
+    branches: [upgrade/vault]
+    # docs/parameters.md stays in: a test compares it with the registry
+    paths-ignore: &text ['*.md', 'docs/reports/**/*.md']
   pull_request:
+    paths-ignore: *text
   workflow_dispatch:
 
 permissions: {}
